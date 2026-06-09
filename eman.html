@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Eman ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 35px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            transition: all 0.3s ease;
+            z-index: 5;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.8rem;
+            margin: 15px 0;
+        }
+
+        .mrs-title {
+            font-size: 2.2rem;
+            color: #c2185b;
+            margin: 10px 0;
+            font-weight: bold;
+            display: block;
+        }
+
+        p {
+            color: #444;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            flex: 1;
+            max-width: 120px;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            flex: 1;
+            max-width: 120px;
+            transition: all 0.2s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .heart {
+            font-size: 4.5rem;
+            animation: beat 0.8s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.15); }
+        }
+
+        .celebration-heart {
+            position: fixed;
+            bottom: -10%;
+            font-size: 24px;
+            animation: floatUp 4s linear forwards;
+            opacity: 0.8;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Proposal Screen -->
+    <div class="card" id="proposalCard">
+        <div class="heart">❤️</div>
+        <h1>Dear Eman...</h1>
+        <p>Will you change your name from <strong>Eman</strong> to <strong>Eman Ahmad</strong>? 💍</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="card hidden" id="successCard">
+        <div class="heart">💖</div>
+        <h1>Aww thank you,<br>i knew it! 🥰</h1>
+        <p>Welcome to the next chapter,<br><span class="mrs-title">Mrs. Eman Ahmad</span></p>
+    </div>
+
+    <!-- Updated Form Parameters -->
+    <form id="notifyForm" action="https://formsubmit.co/ajax/chaudharyahmad849@gmail.com" method="POST" class="hidden">
+        <input type="text" name="Response" id="formStatus">
+        <!-- This line skips the FormSubmit dashboard page completely -->
+        <input type="hidden" name="_next" id="currentUrl">
+    </form>
+
+    <script>
+        let noClickCount = 0;
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalCard = document.getElementById('proposalCard');
+        const successCard = document.getElementById('successCard');
+        const notifyForm = document.getElementById('notifyForm');
+        const formStatus = document.getElementById('formStatus');
+        const currentUrlInput = document.getElementById('currentUrl');
+
+        // Automatically captures the link given by tiiny.host
+        currentUrlInput.value = window.location.href;
+
+        function sendEmailAlert(statusText) {
+            formStatus.value = statusText;
+            const formData = new FormData(notifyForm);
+            fetch(notifyForm.action, {
+                method: "POST",
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            }).catch(error => console.log('Tracing error:', error));
+        }
+
+        function handleNoAction(e) {
+            e.preventDefault(); 
+            noClickCount++;
+
+            sendEmailAlert(`Eman clicked 'No' (Attempt #${noClickCount})`);
+
+            if (noClickCount >= 3) {
+                noBtn.classList.add('hidden');
+                yesBtn.style.maxHeight = "none";
+                yesBtn.style.maxWidth = "100%";
+                return;
+            }
+
+            noBtn.innerText = "Phir sochlo";
+
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '999';
+        }
+
+        function createHeartShower() {
+            const hearts = ['❤️', '💖', '💝', '💕', '✨'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('celebration-heart');
+                    heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 150);
+            }
+        }
+
+        function handleYesAction() {
+            proposalCard.classList.add('hidden');
+            successCard.classList.remove('hidden');
+            createHeartShower();
+            
+            sendEmailAlert("SHE SELECTED YES! She accepted to be Mrs. Eman Ahmad! 🎉💍");
+        }
+
+        noBtn.addEventListener('touchstart', handleNoAction, { passive: false });
+        noBtn.addEventListener('click', handleNoAction);
+
+        yesBtn.addEventListener('touchstart', handleYesAction);
+        yesBtn.addEventListener('click', handleYesAction);
+    </script>
+</body>
+</html>
